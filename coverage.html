@@ -57,7 +57,7 @@
 				
 				<option value="file0">github.com/Rajil1213/woodcutter/chown_goos.go (77.8%)</option>
 				
-				<option value="file1">github.com/Rajil1213/woodcutter/lumberjack.go (88.7%)</option>
+				<option value="file1">github.com/Rajil1213/woodcutter/lumberjack.go (87.7%)</option>
 				
 				</select>
 			</div>
@@ -74,7 +74,7 @@
 		<pre class="file" id="file0" style="display: none">//go:build linux || darwin
 // +build linux darwin
 
-package lumberjack
+package woodcutter
 
 import (
         "fmt"
@@ -123,7 +123,7 @@ func chown(name string, info os.FileInfo) error <span class="cov8" title="1">{
 // Lumberjack assumes that only one process is writing to the output files.
 // Using the same lumberjack configuration from multiple processes on the same
 // machine will result in improper behavior.
-package lumberjack
+package woodcutter
 
 import (
         "compress/gzip"
@@ -431,7 +431,7 @@ func (l *Logger) millRunOnce() error <span class="cov8" title="1">{
         }</span>
 
         <span class="cov8" title="1">files, err := l.oldLogFiles()
-        if err != nil </span><span class="cov8" title="1">{
+        if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
 
@@ -535,7 +535,7 @@ func (l *Logger) mill() <span class="cov8" title="1">{
 // directory as the current log file, sorted by ModTime.
 func (l *Logger) oldLogFiles() ([]logInfo, error) <span class="cov8" title="1">{
         files, err := os.ReadDir(l.dir())
-        if err != nil </span><span class="cov8" title="1">{
+        if err != nil </span><span class="cov0" title="0">{
                 return nil, fmt.Errorf("can't read log file directory: %w", err)
         }</span>
         <span class="cov8" title="1">logFiles := []logInfo{}
